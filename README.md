@@ -41,10 +41,19 @@ java CalculadoraIMC
 
 Informe o peso em quilogramas e a altura em metros quando solicitado. A classificação de IMC é apenas um exercício de programação; não deve ser utilizada como avaliação de saúde.
 
+## Testes
+
+Execute os 11 casos de fronteira sem dependências externas:
+
+```bash
+javac -encoding UTF-8 CalculadoraIMC.java TesteIMC.java
+java TesteIMC
+```
+
 ## Próximos passos
 
-- [ ] Validar entradas numéricas e valores positivos.
-- [ ] Revisar as faixas de classificação do IMC.
+- [x] Validar entradas numéricas e valores positivos.
+- [x] Revisar as faixas de classificação do IMC.
 - [ ] Desenvolver o exercício de agenda.
 - [ ] Adicionar testes e novos exemplos.
 
