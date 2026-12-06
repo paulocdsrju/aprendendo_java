@@ -50,6 +50,13 @@ javac -encoding UTF-8 CalculadoraIMC.java TesteIMC.java
 java TesteIMC
 ```
 
+Para verificar também entradas válidas e inválidas:
+
+```bash
+javac -encoding UTF-8 CalculadoraIMC.java TesteEntradaIMC.java
+java TesteEntradaIMC
+```
+
 ## Próximos passos
 
 - [x] Validar entradas numéricas e valores positivos.
