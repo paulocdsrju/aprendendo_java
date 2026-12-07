@@ -15,21 +15,27 @@ public class TesteEntradaIMC {
             verificar("-1\n", "Erro:");
             verificar("NaN\n", "Erro:");
             verificar("Infinity\n", "Erro:");
+
+            Locale.setDefault(Locale.forLanguageTag("pt-BR"));
+            verificar("70\n1,75\n", "Seu IMC é: 22,86", "Peso normal");
         } finally {
             System.setIn(entrada);
             System.setOut(saida);
             Locale.setDefault(locale);
         }
-        System.out.println("6 testes de entrada aprovados.");
+        System.out.println("7 testes de entrada aprovados.");
     }
 
-    private static void verificar(String dados, String esperado) throws Exception {
+    private static void verificar(String dados, String... esperados) throws Exception {
         ByteArrayOutputStream buffer = new ByteArrayOutputStream();
         System.setIn(new ByteArrayInputStream(dados.getBytes(StandardCharsets.UTF_8)));
         System.setOut(new PrintStream(buffer, true, "UTF-8"));
         CalculadoraIMC.main(new String[0]);
-        if (!buffer.toString("UTF-8").contains(esperado)) {
-            throw new AssertionError("Entrada: " + dados + " Esperado: " + esperado);
+        String resultado = buffer.toString("UTF-8");
+        for (String esperado : esperados) {
+            if (!resultado.contains(esperado)) {
+                throw new AssertionError("Entrada: " + dados + " Esperado: " + esperado);
+            }
         }
     }
 }
