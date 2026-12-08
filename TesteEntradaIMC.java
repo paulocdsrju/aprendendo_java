@@ -16,6 +16,11 @@ public class TesteEntradaIMC {
             verificar("NaN\n", "Erro:");
             verificar("Infinity\n", "Erro:");
 
+            verificar("", "Erro: Informe um número válido.");
+            verificar("70\n", "Erro: Informe um número válido.");
+            verificar("1e300\n1e-300\n", "Resultado fora do intervalo numérico.");
+            verificar("1e-300\n1e300\n", "Resultado fora do intervalo numérico.");
+
             Locale.setDefault(Locale.forLanguageTag("pt-BR"));
             verificar("70\n1,75\n", "Seu IMC é: 22,86", "Peso normal");
         } finally {
@@ -23,7 +28,7 @@ public class TesteEntradaIMC {
             System.setOut(saida);
             Locale.setDefault(locale);
         }
-        System.out.println("7 testes de entrada aprovados.");
+        System.out.println("11 testes de entrada aprovados.");
     }
 
     private static void verificar(String dados, String... esperados) throws Exception {
