@@ -19,7 +19,7 @@ Registro do início dos meus estudos em Java, iniciado com o propósito de trans
 | Arquivo | Descrição | Situação |
 | :--- | :--- | :--- |
 | [CalculadoraIMC.java](CalculadoraIMC.java) | Calcula o IMC a partir de peso e altura e exibe uma classificação. | Exercício educacional |
-| [Agenda](Agenda) | Arquivo reservado para um exercício futuro. | Não implementado |
+| [AgendaContatos.java](AgendaContatos.java) | Adiciona e lista contatos no terminal. | Exercício educacional |
 
 ## Conceitos praticados
 
@@ -41,6 +41,15 @@ java CalculadoraIMC
 
 Informe o peso em quilogramas e a altura em metros quando solicitado. A classificação de IMC é apenas um exercício de programação; não deve ser utilizada como avaliação de saúde.
 
+Para abrir a agenda de contatos:
+
+```bash
+javac -encoding UTF-8 AgendaContatos.java
+java AgendaContatos
+```
+
+Use `1` para adicionar nome e telefone, `2` para listar e `0` para sair. Os dados ficam apenas na memória e são descartados ao fechar.
+
 ## Testes
 
 Execute os 11 casos de fronteira sem dependências externas:
@@ -61,7 +70,7 @@ java TesteEntradaIMC
 
 - [x] Validar entradas numéricas e valores positivos.
 - [x] Revisar as faixas de classificação do IMC.
-- [ ] Desenvolver o exercício de agenda.
+- [x] Desenvolver a primeira versão da agenda de contatos.
 - [ ] Adicionar testes e novos exemplos.
 
 ## Licença
