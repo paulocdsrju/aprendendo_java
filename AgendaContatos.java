@@ -1,5 +1,7 @@
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class AgendaContatos {
@@ -18,7 +20,7 @@ public class AgendaContatos {
         try (Scanner scanner = new Scanner(System.in)) {
             System.out.println("Agenda de contatos");
             while (true) {
-                System.out.println("1 - Adicionar | 2 - Listar | 0 - Sair");
+                System.out.println("1 - Adicionar | 2 - Listar | 3 - Buscar por nome | 0 - Sair");
                 if (!scanner.hasNextLine()) return;
 
                 String opcao = scanner.nextLine().trim();
@@ -47,6 +49,23 @@ public class AgendaContatos {
                             }
                         }
                         break;
+                    case "3":
+                        System.out.print("Parte do nome: ");
+                        if (!scanner.hasNextLine()) return;
+                        String busca = chave(scanner.nextLine());
+                        if (busca.isEmpty()) {
+                            System.out.println("Informe um nome para buscar.");
+                            break;
+                        }
+                        boolean encontrado = false;
+                        for (Contato contato : contatos) {
+                            if (chave(contato.nome).contains(busca)) {
+                                System.out.println(contato.nome + " | " + contato.telefone);
+                                encontrado = true;
+                            }
+                        }
+                        if (!encontrado) System.out.println("Nenhum contato encontrado.");
+                        break;
                     case "0":
                         System.out.println("Até logo!");
                         return;
@@ -55,5 +74,10 @@ public class AgendaContatos {
                 }
             }
         }
+    }
+
+    private static String chave(String texto) {
+        String normalizado = Normalizer.normalize(texto.trim(), Normalizer.Form.NFD);
+        return normalizado.replaceAll("\\p{M}", "").toLowerCase(Locale.ROOT);
     }
 }
