@@ -19,7 +19,7 @@ Registro do início dos meus estudos em Java, iniciado com o propósito de trans
 | Arquivo | Descrição | Situação |
 | :--- | :--- | :--- |
 | [CalculadoraIMC.java](CalculadoraIMC.java) | Calcula o IMC a partir de peso e altura e exibe uma classificação. | Exercício educacional |
-| [AgendaContatos.java](AgendaContatos.java) | Adiciona e lista contatos no terminal. | Exercício educacional |
+| [AgendaContatos.java](AgendaContatos.java) | Adiciona, lista e busca contatos no terminal. | Exercício educacional |
 
 ## Conceitos praticados
 
@@ -48,7 +48,7 @@ javac -encoding UTF-8 AgendaContatos.java
 java AgendaContatos
 ```
 
-Use `1` para adicionar nome e telefone, `2` para listar e `0` para sair. Os dados ficam apenas na memória e são descartados ao fechar.
+Use `1` para adicionar nome e telefone, `2` para listar, `3` para buscar por parte do nome e `0` para sair. Por exemplo, pesquisar `JOAO` encontra `João Silva`. Se mais de um contato corresponder à busca, a agenda mostra todos. Os dados ficam apenas na memória e são descartados ao fechar.
 
 ## Testes
 
@@ -64,6 +64,13 @@ Para verificar também entradas válidas e inválidas:
 ```bash
 javac -encoding UTF-8 CalculadoraIMC.java TesteEntradaIMC.java
 java TesteEntradaIMC
+```
+
+Para testar cadastro, listagem e busca parcial da agenda:
+
+```bash
+javac -encoding UTF-8 AgendaContatos.java TesteAgendaContatos.java
+java TesteAgendaContatos
 ```
 
 ## Próximos passos
