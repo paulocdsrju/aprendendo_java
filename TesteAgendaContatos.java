@@ -16,7 +16,18 @@ public class TesteAgendaContatos {
         verificar(executar("3\nAlex\n0\n"), "Nenhum contato encontrado.");
         verificar(executar("1\nAna\n0090\n2\n0\n"), "Ana | 0090");
         verificar(executar("1\n \n0009\n2\n0\n"), "Nenhum contato cadastrado.");
-        System.out.println("5 fluxos da agenda aprovados.");
+        String varios = executar("1\nJoão Pedro\n0004\n1\nMaria\n0002\n1\nJoão Silva\n0006\n3\njoao\n0\n");
+        verificar(varios, "João Pedro | 0004");
+        verificar(varios, "João Silva | 0006");
+        if (varios.contains("Maria |")) {
+            throw new AssertionError("Busca com vários resultados exibiu um contato alheio.");
+        }
+        String incompleto = executar("1\nAna\n");
+        verificar(incompleto, "Telefone:");
+        if (incompleto.contains("Contato adicionado.")) {
+            throw new AssertionError("Cadastro incompleto não deveria ser aceito.");
+        }
+        System.out.println("7 fluxos da agenda aprovados.");
     }
 
     private static String executar(String entrada) {
