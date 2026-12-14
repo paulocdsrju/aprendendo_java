@@ -27,7 +27,10 @@ public class TesteAgendaContatos {
         if (incompleto.contains("Contato adicionado.")) {
             throw new AssertionError("Cadastro incompleto não deveria ser aceito.");
         }
-        System.out.println("7 fluxos da agenda aprovados.");
+        String semTelefone = executar("1\nAna\n  \n2\n0\n");
+        verificar(semTelefone, "Nome e telefone não podem ficar em branco.");
+        verificar(semTelefone, "Nenhum contato cadastrado.");
+        System.out.println("8 fluxos da agenda aprovados.");
     }
 
     private static String executar(String entrada) {
