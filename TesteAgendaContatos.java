@@ -30,7 +30,9 @@ public class TesteAgendaContatos {
         String semTelefone = executar("1\nAna\n  \n2\n0\n");
         verificar(semTelefone, "Nome e telefone não podem ficar em branco.");
         verificar(semTelefone, "Nenhum contato cadastrado.");
-        System.out.println("8 fluxos da agenda aprovados.");
+        String buscaComAcento = executar("1\n JOAO SILVA \n 0007 \n3\n jOãO \n0\n");
+        verificar(buscaComAcento, "JOAO SILVA | 0007");
+        System.out.println("9 fluxos da agenda aprovados.");
     }
 
     private static String executar(String entrada) {
