@@ -39,7 +39,7 @@ javac -encoding UTF-8 CalculadoraIMC.java
 java CalculadoraIMC
 ```
 
-Informe o peso em quilogramas e a altura em metros quando solicitado. A classificação de IMC é apenas um exercício de programação; não deve ser utilizada como avaliação de saúde.
+Informe o peso em quilogramas e a altura em metros quando solicitado. A classificação de IMC é apenas um exercício de programação; não deve ser utilizada como avaliação de saúde. O separador decimal segue a configuração regional do Java: por exemplo, altura `1,75` em português do Brasil ou `1.75` em inglês dos EUA. Com 70 kg, o resultado exibido é 22,86 ou 22.86, respectivamente.
 
 Para abrir a agenda de contatos:
 

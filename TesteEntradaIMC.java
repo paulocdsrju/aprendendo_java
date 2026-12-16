@@ -9,7 +9,7 @@ public class TesteEntradaIMC {
         Locale locale = Locale.getDefault();
         try {
             Locale.setDefault(Locale.US);
-            verificar("70\n1.75\n", "Peso normal");
+            verificar("70\n1.75\n", "Seu IMC é: 22.86", "Peso normal");
             verificar("abc\n", "Erro:");
             verificar("70\n0\n", "Erro:");
             verificar("-1\n", "Erro:");
